@@ -63,7 +63,7 @@ class VGGTrackExtractor(VGGTExtractor):
         aggregated_tokens_list, ps_idx = self.run_aggregator(batch)
 
         # 3. Extract per-image feature maps via TrackHead's DPT feature extractor
-        with torch.cuda.amp.autocast(dtype=dtype):
+        with torch.amp.autocast(device.type, dtype=dtype):
             feature_maps = self.feature_extractor(aggregated_tokens_list, batch, ps_idx)
         # feature_maps: (1, S, C, H_feat, W_feat)  e.g. (1, S, 128, 259, 259)
         feature_maps = feature_maps[0]              # (S, C, H_feat, W_feat)

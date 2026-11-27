@@ -30,7 +30,7 @@ class VGGTTTExtractor(VGGTExtractor):
             if torch.cuda.get_device_capability(batch.device)[0] >= 8
             else torch.float16
         )
-        with torch.cuda.amp.autocast(dtype=dtype):
+        with torch.amp.autocast("cuda", dtype=dtype):
             compact_tokens, ps_idx, _ = self.model.aggregator(
                 batch,
                 attn_kwargs={"info": {"ttt_op_order": [

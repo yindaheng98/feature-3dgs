@@ -103,7 +103,7 @@ class VGGTExtractor(AbstractFeatureExtractor):
             and torch.cuda.get_device_capability(device)[0] >= 8
             else torch.float16
         )
-        with torch.cuda.amp.autocast(dtype=dtype):
+        with torch.amp.autocast(device.type, dtype=dtype):
             return self.model.aggregator(batch)
 
     @torch.no_grad()
