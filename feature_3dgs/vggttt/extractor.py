@@ -15,6 +15,8 @@ class VGGTTTExtractor(VGGTExtractor):
     ``extract_all`` instead of ``__call__``.
     """
 
+    require_preload = True
+
     def __call__(self, image: torch.Tensor) -> torch.Tensor:
         raise NotImplementedError(
             "VGG-T3 requires multiple images. Use extract_all() instead."

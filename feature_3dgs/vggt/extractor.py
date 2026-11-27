@@ -78,6 +78,8 @@ class VGGTExtractor(AbstractFeatureExtractor):
     ``extract_all`` instead of ``__call__``.
     """
 
+    require_preload = True
+
     def __init__(self, model, feature_dim: int, img_load_resolution: int = 1024):
         self.model = model
         self.model.eval()

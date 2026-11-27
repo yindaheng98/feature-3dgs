@@ -5,6 +5,8 @@ import torch
 
 
 class AbstractFeatureExtractor(ABC):
+    # Class-level: extractors that only support extract_all set this to True.
+    require_preload: bool = False
 
     @property
     @abstractmethod

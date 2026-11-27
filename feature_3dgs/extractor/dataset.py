@@ -27,6 +27,8 @@ class FeatureCameraDataset(CameraDataset):
         camera = self.cameras[idx]
         feature_map = None
         if camera.ground_truth_image is not None:
+            if self.feature_map_cache[idx] is None and self.extractor.require_preload:
+                self.preload_cache()
             if self.feature_map_cache[idx] is None:
                 feature_map = self.extractor(camera.ground_truth_image)
                 if self.cache_device is not None:
