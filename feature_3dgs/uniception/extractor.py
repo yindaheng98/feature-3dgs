@@ -68,7 +68,6 @@ class UniCeptionExtractor(AbstractFeatureExtractor):
             raise ValueError("UniCeptionExtractor expects an RGB image with shape [3, H, W]")
         height, width = int(image.shape[1]), int(image.shape[2])
         target_h, target_w = select_inference_hw(height, width, self.resolutions)
-        # track_4dgs/ufm/tracker.py track_batch: clamp, scale to 255, truncate.
         quantized = image.detach().clamp(0, 1).mul(255).byte()
         # uniflowmatch/models/base.py uint8 branch.
         norm = IMAGE_NORMALIZATION_DICT[self.encoder.data_norm_type]

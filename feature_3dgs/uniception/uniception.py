@@ -14,7 +14,6 @@ from feature_3dgs.registry import register_extractor_decoder
 from .extractor import UniCeptionExtractor
 from .decoder import UniCeptionLinearAvgDecoder
 
-# track_4dgs/ufm/tracker.py MODEL_REPOS
 VARIANTS = {
     "ufm-base": "infinity1096/UFM-Base",
     "ufm-refine": "infinity1096/UFM-Refine",
